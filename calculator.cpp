@@ -11,6 +11,7 @@ double_t operation (double_t a, double_t b, const std::string op)
         return a * b;
     if (op == "/")
         return a / b;
+    throw std::runtime_error("UNKNOWN OPERATION");
 }
 
 double_t calculate(const std::string expr)
