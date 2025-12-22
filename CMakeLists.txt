@@ -6,4 +6,4 @@ set(CMAKE_CXX_STANDARD 17)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(my_app hello_world.cpp)
+add_executable(my_app server.cpp)
