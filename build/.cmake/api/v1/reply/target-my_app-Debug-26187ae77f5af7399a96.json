@@ -94,7 +94,7 @@
 		{
 			"backtrace" : 1,
 			"compileGroupIndex" : 0,
-			"path" : "hello_world.cpp",
+			"path" : "server.cpp",
 			"sourceGroupIndex" : 0
 		}
 	],

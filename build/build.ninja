@@ -49,8 +49,8 @@ cmake_ninja_workdir = /workspaces/docker_cmake_project/build/
 
 build cmake_object_order_depends_target_my_app: phony || CMakeFiles/my_app.dir
 
-build CMakeFiles/my_app.dir/hello_world.cpp.o: CXX_COMPILER__my_app_Debug /workspaces/docker_cmake_project/hello_world.cpp || cmake_object_order_depends_target_my_app
-  DEP_FILE = CMakeFiles/my_app.dir/hello_world.cpp.o.d
+build CMakeFiles/my_app.dir/server.cpp.o: CXX_COMPILER__my_app_Debug /workspaces/docker_cmake_project/server.cpp || cmake_object_order_depends_target_my_app
+  DEP_FILE = CMakeFiles/my_app.dir/server.cpp.o.d
   FLAGS = -g -std=gnu++17
   OBJECT_DIR = CMakeFiles/my_app.dir
   OBJECT_FILE_DIR = CMakeFiles/my_app.dir
@@ -63,7 +63,7 @@ build CMakeFiles/my_app.dir/hello_world.cpp.o: CXX_COMPILER__my_app_Debug /works
 #############################################
 # Link the executable my_app
 
-build my_app: CXX_EXECUTABLE_LINKER__my_app_Debug CMakeFiles/my_app.dir/hello_world.cpp.o
+build my_app: CXX_EXECUTABLE_LINKER__my_app_Debug CMakeFiles/my_app.dir/server.cpp.o
   FLAGS = -g
   OBJECT_DIR = CMakeFiles/my_app.dir
   POST_BUILD = :
