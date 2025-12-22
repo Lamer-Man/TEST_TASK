@@ -1,7 +1,12 @@
 [
 {
   "directory": "/workspaces/docker_cmake_project/build",
-  "command": "/usr/bin/g++ -g -std=gnu++17 -o CMakeFiles/my_app.dir/server.cpp.o -c /workspaces/docker_cmake_project/server.cpp",
+  "command": "/usr/bin/g++ -g -std=gnu++17 -o CMakeFiles/server.dir/server.cpp.o -c /workspaces/docker_cmake_project/server.cpp",
   "file": "/workspaces/docker_cmake_project/server.cpp"
+},
+{
+  "directory": "/workspaces/docker_cmake_project/build",
+  "command": "/usr/bin/g++ -g -std=gnu++17 -o CMakeFiles/calc.dir/client.cpp.o -c /workspaces/docker_cmake_project/client.cpp",
+  "file": "/workspaces/docker_cmake_project/client.cpp"
 }
 ]

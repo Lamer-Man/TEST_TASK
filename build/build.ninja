@@ -41,35 +41,66 @@ include CMakeFiles/rules.ninja
 
 cmake_ninja_workdir = /workspaces/docker_cmake_project/build/
 # =============================================================================
-# Object build statements for EXECUTABLE target my_app
+# Object build statements for EXECUTABLE target server
 
 
 #############################################
-# Order-only phony target for my_app
+# Order-only phony target for server
 
-build cmake_object_order_depends_target_my_app: phony || CMakeFiles/my_app.dir
+build cmake_object_order_depends_target_server: phony || CMakeFiles/server.dir
 
-build CMakeFiles/my_app.dir/server.cpp.o: CXX_COMPILER__my_app_Debug /workspaces/docker_cmake_project/server.cpp || cmake_object_order_depends_target_my_app
-  DEP_FILE = CMakeFiles/my_app.dir/server.cpp.o.d
+build CMakeFiles/server.dir/server.cpp.o: CXX_COMPILER__server_Debug /workspaces/docker_cmake_project/server.cpp || cmake_object_order_depends_target_server
+  DEP_FILE = CMakeFiles/server.dir/server.cpp.o.d
   FLAGS = -g -std=gnu++17
-  OBJECT_DIR = CMakeFiles/my_app.dir
-  OBJECT_FILE_DIR = CMakeFiles/my_app.dir
+  OBJECT_DIR = CMakeFiles/server.dir
+  OBJECT_FILE_DIR = CMakeFiles/server.dir
 
 
 # =============================================================================
-# Link build statements for EXECUTABLE target my_app
+# Link build statements for EXECUTABLE target server
 
 
 #############################################
-# Link the executable my_app
+# Link the executable server
 
-build my_app: CXX_EXECUTABLE_LINKER__my_app_Debug CMakeFiles/my_app.dir/server.cpp.o
+build server: CXX_EXECUTABLE_LINKER__server_Debug CMakeFiles/server.dir/server.cpp.o
   FLAGS = -g
-  OBJECT_DIR = CMakeFiles/my_app.dir
+  OBJECT_DIR = CMakeFiles/server.dir
   POST_BUILD = :
   PRE_LINK = :
-  TARGET_FILE = my_app
-  TARGET_PDB = my_app.dbg
+  TARGET_FILE = server
+  TARGET_PDB = server.dbg
+
+# =============================================================================
+# Object build statements for EXECUTABLE target calc
+
+
+#############################################
+# Order-only phony target for calc
+
+build cmake_object_order_depends_target_calc: phony || CMakeFiles/calc.dir
+
+build CMakeFiles/calc.dir/client.cpp.o: CXX_COMPILER__calc_Debug /workspaces/docker_cmake_project/client.cpp || cmake_object_order_depends_target_calc
+  DEP_FILE = CMakeFiles/calc.dir/client.cpp.o.d
+  FLAGS = -g -std=gnu++17
+  OBJECT_DIR = CMakeFiles/calc.dir
+  OBJECT_FILE_DIR = CMakeFiles/calc.dir
+
+
+# =============================================================================
+# Link build statements for EXECUTABLE target calc
+
+
+#############################################
+# Link the executable calc
+
+build calc: CXX_EXECUTABLE_LINKER__calc_Debug CMakeFiles/calc.dir/client.cpp.o
+  FLAGS = -g
+  OBJECT_DIR = CMakeFiles/calc.dir
+  POST_BUILD = :
+  PRE_LINK = :
+  TARGET_FILE = calc
+  TARGET_PDB = calc.dbg
 
 
 #############################################
@@ -106,7 +137,7 @@ build rebuild_cache: phony CMakeFiles/rebuild_cache.util
 #############################################
 # Folder: /workspaces/docker_cmake_project/build
 
-build all: phony my_app
+build all: phony server calc
 
 # =============================================================================
 # Built-in targets

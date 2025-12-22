@@ -1,3 +1,4 @@
-/workspaces/docker_cmake_project/build/CMakeFiles/my_app.dir
+/workspaces/docker_cmake_project/build/CMakeFiles/server.dir
+/workspaces/docker_cmake_project/build/CMakeFiles/calc.dir
 /workspaces/docker_cmake_project/build/CMakeFiles/edit_cache.dir
 /workspaces/docker_cmake_project/build/CMakeFiles/rebuild_cache.dir
