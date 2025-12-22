@@ -61,7 +61,7 @@ int main() {
 
         // Читаем входящий HTTP-запрос (поверхностно)
         read(new_socket, buffer, BUFFER_SIZE - 1);
-        // std::cout << "Received request:\n" << buffer << std::endl; // Можно раскомментировать для отладки
+        std::cout << "Received request:\n" << buffer << std::endl; // Можно раскомментировать для отладки
 
         // Отправляем HTTP-ответ клиенту
         send(new_socket, http_response, strlen(http_response), 0);
