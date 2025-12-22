@@ -39,5 +39,5 @@ double_t calculate(const std::string expr)
     }
     if (vals.size() != 1)
         throw std::runtime_error("INCORRECT EXPRESSION");
-    return vals.top()
+    return vals.top();
 }
