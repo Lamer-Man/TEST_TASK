@@ -6,21 +6,30 @@
 #include <arpa/inet.h>
 #include <string>
 #include <sstream>
+#include <vector>
 #include "calculator.cpp" 
 
 const int PORT = 8080;
 const int BUFFER_SIZE = 1024;
 
-#include <unordered_map>
-#include <string>
-#include <unordered_set>
 
-int id = 0;
-std::unordered_map<int, std::string> getvar;
-std::unordered_map<std::string, int> getid;
-std::unordered_set<std::string> was;
+std::vector<std::string> split_expressions(const std::string& input, char delimiter = ';') {
+    std::vector<std::string> expressions;
+    std::stringstream ss(input);
+    std::string item;
+    while (std::getline(ss, item, delimiter)) {
+        // Убираем лишние пробелы в начале/конце выражения
+        // (очень простая реализация trim, можно улучшить)
+        item.erase(0, item.find_first_not_of(" \t\n\r"));
+        item.erase(item.find_last_not_of(" \t\n\r") + 1);
+        if (!item.empty()) {
+            expressions.push_back(item);
+        }
+    }
+    return expressions;
+}
 
-std::unordered_map<int, double_t> getval;
+
 
 // Вспомогательная функция для очень простого извлечения значения из JSON-подобной строки
 std::string extract_value(const std::string& json_str, const std::string& key) {
@@ -93,33 +102,44 @@ int main() {
 
         std::string response_body;
 
-        // Ищем тело POST запроса после пустой строки \r\n\r\n
+        // Ищем тело POST запроса
         size_t body_pos = request_str.find("\r\n\r\n");
         std::string json_request_body = (body_pos != std::string::npos) ? 
                                          request_str.substr(body_pos + 4) : "";
 
-        // Используем вспомогательную функцию для извлечения команд
         std::string cmd_value = extract_value(json_request_body, "cmd");
-        std::string exp_value = extract_value(json_request_body, "exp");
+        // exp_value теперь может содержать несколько выражений, разделенных ';'
+        std::string raw_exp_value = extract_value(json_request_body, "exp");
 
         if (!cmd_value.empty() && cmd_value == "echo") {
             response_body = "{ \"res\": \"echo\" }";
-        } else if (!exp_value.empty()) {
-            try {
-                // 1. Переводим инфиксное выражение в ОПН 
-                std::string rpn_expression = to_polish_notation(exp_value); 
-                
-                // 2. Вычисляем ОПН выражение 
-                double_t result = calculate(rpn_expression); 
+        } else if (!raw_exp_value.empty()) {
+            
+            // --- НОВАЯ ЛОГИКА ОБРАБОТКИ МНОЖЕСТВА ВЫРАЖЕНИЙ ---
+            std::vector<std::string> expressions = split_expressions(raw_exp_value, ';');
+            double_t last_result = NAN; // Храним результат последнего вычисления
 
-                // Формируем JSON ответ с числом
-                response_body = "{ \"res\": " + std::to_string(result) + " }";
+            try {
+                for (const std::string& exp : expressions) {
+                    std::cout << "Processing expression: " << exp << std::endl;
+                    // 1. Переводим инфиксное выражение в ОПН 
+                    std::string rpn_expression = to_polish_notation(exp); 
+                    
+                    // 2. Вычисляем ОПН выражение (может включать присваивание A=5)
+                    last_result = calculate(rpn_expression); 
+                }
+
+                // Формируем JSON ответ с числом (результат последнего выражения)
+                response_body = "{ \"res\": " + std::to_string(last_result) + " }";
 
             } catch (const std::runtime_error& e) {
+                // Если ошибка произошла в середине цепочки выражений, 
+                // мы прерываем выполнение и возвращаем ошибку
                 response_body = "{ \"error\": \"" + std::string(e.what()) + "\" }";
             } catch (...) {
                 response_body = "{ \"error\": \"An unknown error occurred\" }";
             }
+
         } else {
             response_body = "{ \"error\": \"Invalid request format or unknown command\" }";
         }
