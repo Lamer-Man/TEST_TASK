@@ -1,13 +1,17 @@
 #include <bits/stdc++.h>
 #include <unordered_set>
 
-std::unordered_set<std::string> ops = {"+", "-", "*", "/"};
+
+std::unordered_set<std::string> ops = {"+", "-", "*", "/", "="};
 std::unordered_set<std::string> brcs = {"(", ")"};
+std::unordered_set<char> numbers = {'0', '1', '2', '3', '4', '5', '6', '7', '8', '9'};
 
 // left - оператор из стека, right - текущий оператор
 // если left < right - вернули false и сунули right в стек
 bool priority(const std::string left, const std::string right)
 {
+    if (left == "=")
+        return false;
     if ((left == "+" || left == "-") && (right == "*" || right == "/"))
         return false;
     if (left == "(")
@@ -89,29 +93,54 @@ double_t operation (double_t a, double_t b, const std::string op)
     throw std::runtime_error("UNKNOWN OPERATION");
 }
 
+void set(std::string var, double_t val)
+{
+    if (was.find(var) == was.end())
+    {
+        getid[var] = ++id;
+        getvar[id] = var;
+        was.insert(var);
+        
+    }
+    getval[getid[var]] = val;
+}
+
 double_t calculate(const std::string expr)
 {
-    std::stack<double> vals;
+    std::stack<std::string> vals;
     std::stringstream ss(expr);
     std::string token;
+    bool set_includes = false;
 
     while(ss >> token)
     {
-        if (ops.find(token) != ops.end())
+        if (ops.find(token) != ops.end() && token != "=")
         {
             if (vals.size() < 2)
                 throw std::runtime_error("INCORRECT EXPRESSION");
-            double_t left = vals.top();
+            std::string left = vals.top();
             vals.pop();
-            double_t right = vals.top();
+            std::string right = vals.top();
             vals.pop();
-            double_t ans = operation(right, left, token);
-            vals.push(ans);
+            double_t ans = operation(std::stod(right), std::stod(left), token);
+            vals.push(std::to_string(ans));
+        }
+        else if (token == "=")
+        {
+            set_includes = true;
+            if (vals.size() < 2)
+                throw std::runtime_error("INCORRECT EXPRESSION");
+            std::string left = vals.top();
+            vals.pop();
+            std::string right = vals.top();
+            vals.pop();
+            set(right, std::stod(left));
+            vals.push(left);
         }
         else
-            vals.push(std::stod(token));
+            vals.push(token);
     }
     if (vals.size() != 1)
         throw std::runtime_error("INCORRECT EXPRESSION");
-    return vals.top();
+    return std::stod(vals.top());
 }

@@ -11,6 +11,17 @@
 const int PORT = 8080;
 const int BUFFER_SIZE = 1024;
 
+#include <unordered_map>
+#include <string>
+#include <unordered_set>
+
+int id = 0;
+std::unordered_map<int, std::string> getvar;
+std::unordered_map<std::string, int> getid;
+std::unordered_set<std::string> was;
+
+std::unordered_map<int, double_t> getval;
+
 // Вспомогательная функция для очень простого извлечения значения из JSON-подобной строки
 std::string extract_value(const std::string& json_str, const std::string& key) {
     // Этот парсер ожидает формат: "ключ": "значение"
